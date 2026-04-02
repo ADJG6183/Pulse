@@ -10,15 +10,10 @@
   --color-text-primary: #ffffff;
   --color-text-muted: #888888;
   --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background-color: #0a0a0a;
-  color: #ffffff;
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
   font-family: var(--font-geist-sans), Arial, sans-serif;
-}
-
-* {
-  box-sizing: border-box;
 }

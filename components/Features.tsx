@@ -1,3 +1,8 @@
+"use client";
+
+import { useRef } from "react";
+import { motion, useInView } from "framer-motion";
+
 const features = [
   {
     icon: (
@@ -27,12 +32,9 @@ const features = [
   {
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-7 w-7">
-        <line x1="4" y1="21" x2="4" y2="14" />
-        <line x1="4" y1="10" x2="4" y2="3" />
-        <line x1="12" y1="21" x2="12" y2="12" />
-        <line x1="12" y1="8" x2="12" y2="3" />
-        <line x1="20" y1="21" x2="20" y2="16" />
-        <line x1="20" y1="12" x2="20" y2="3" />
+        <line x1="4" y1="21" x2="4" y2="14" /><line x1="4" y1="10" x2="4" y2="3" />
+        <line x1="12" y1="21" x2="12" y2="12" /><line x1="12" y1="8" x2="12" y2="3" />
+        <line x1="20" y1="21" x2="20" y2="16" /><line x1="20" y1="12" x2="20" y2="3" />
         <line x1="1" y1="14" x2="7" y2="14" />
         <line x1="9" y1="8" x2="15" y2="8" />
         <line x1="17" y1="16" x2="23" y2="16" />
@@ -46,47 +48,50 @@ const features = [
 ];
 
 export default function Features() {
+  const ref = useRef(null);
+  const inView = useInView(ref, { once: false, amount: 0.2 });
+
   return (
-    <section id="features" className="px-6 py-32">
+    <section id="features" ref={ref} className="px-6 py-32">
       <div className="mx-auto max-w-6xl">
 
-        {/* Section header */}
-        <div className="mb-20 text-center">
+        {/* Header */}
+        <motion.div
+          className="mb-20 text-center"
+          initial={{ opacity: 0, y: 24 }}
+          animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
+          transition={{ duration: 0.6 }}
+        >
           <p className="mb-3 text-sm font-semibold tracking-[0.3em] text-[#e53e3e] uppercase">
             How it works
           </p>
           <h2 className="text-4xl font-bold text-white sm:text-5xl">
             Your health, fully understood
           </h2>
-          <p className="mt-4 text-[#888888] max-w-xl mx-auto text-lg">
+          <p className="mx-auto mt-4 max-w-xl text-lg text-[#888888]">
             Three powerful views. One unified picture of your health.
           </p>
-        </div>
+        </motion.div>
 
-        {/* Feature cards */}
+        {/* Cards — stagger in one by one */}
         <div className="grid gap-6 md:grid-cols-3">
-          {features.map((feature) => (
-            <div
+          {features.map((feature, i) => (
+            <motion.div
               key={feature.label}
+              initial={{ opacity: 0, y: 32 }}
+              animate={inView ? { opacity: 1, y: 0 } : { opacity: 0, y: 32 }}
+              transition={{ duration: 0.5, delay: 0.15 + i * 0.12 }}
               className="group rounded-2xl border border-[#2a2a2a] bg-[#141414] p-8 transition-all hover:border-[#e53e3e]/30 hover:bg-[#1a1111]"
             >
-              {/* Icon */}
               <div className="mb-5 flex h-14 w-14 items-center justify-center rounded-xl bg-[#e53e3e]/10 text-[#e53e3e] transition-colors group-hover:bg-[#e53e3e]/20">
                 {feature.icon}
               </div>
-
-              {/* Label pill */}
               <span className="mb-3 inline-block rounded-full border border-[#2a2a2a] px-3 py-1 text-xs font-semibold tracking-wider text-[#888888] uppercase">
                 {feature.label}
               </span>
-
-              <h3 className="mb-3 text-xl font-bold text-white">
-                {feature.title}
-              </h3>
-              <p className="text-[#888888] leading-relaxed text-sm">
-                {feature.description}
-              </p>
-            </div>
+              <h3 className="mb-3 text-xl font-bold text-white">{feature.title}</h3>
+              <p className="text-sm leading-relaxed text-[#888888]">{feature.description}</p>
+            </motion.div>
           ))}
         </div>
       </div>
