@@ -12,19 +12,19 @@ const footerLinks = [
   {
     heading: "Company",
     links: [
-      { label: "About", href: "#" },
-      { label: "Blog", href: "#" },
-      { label: "Press", href: "#" },
+      { label: "About", href: "/coming-soon" },
+      { label: "Blog", href: "/coming-soon" },
+      { label: "Press", href: "/coming-soon" },
       { label: "Contact", href: "mailto:hello@getpulse.app" },
     ],
   },
   {
     heading: "Legal",
     links: [
-      { label: "Privacy Policy", href: "#" },
-      { label: "Terms of Service", href: "#" },
-      { label: "HIPAA Compliance", href: "#" },
-      { label: "Cookie Policy", href: "#" },
+      { label: "Privacy Policy", href: "/coming-soon" },
+      { label: "Terms of Service", href: "/coming-soon" },
+      { label: "HIPAA Compliance", href: "/coming-soon" },
+      { label: "Cookie Policy", href: "/coming-soon" },
     ],
   },
 ];
@@ -44,7 +44,7 @@ export default function Footer() {
             </Link>
             <p className="text-sm leading-relaxed text-[#888888]">
               Your Health Digital Twin. Predicting silent diseases before
-              they appear, powered by Apple Health.
+              they appear.
             </p>
 
             {/* App Store badge */}
@@ -88,7 +88,7 @@ export default function Footer() {
           </p>
           <p className="text-xs text-[#888888]">
             Pulse is not a medical device and does not provide medical advice.{" "}
-            <Link href="#" className="underline hover:text-white">
+            <Link href="/coming-soon" className="underline hover:text-white">
               Learn more.
             </Link>
           </p>
