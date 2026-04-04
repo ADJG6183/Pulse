@@ -1,8 +1,13 @@
 import { Resend } from "resend";
+import { createClient } from "@supabase/supabase-js";
 import { NextRequest, NextResponse } from "next/server";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
-const downloadLink = process.env.DOWNLOAD_LINK ?? "#";
+
+const supabase = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+);
 
 // Proper email format check
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -24,10 +29,24 @@ export async function POST(req: NextRequest) {
 
   const safeName = sanitize(name.trim());
 
-  const { error } = await resend.emails.send({
-    from: "Pulse <onboarding@resend.dev>", // update with your verified domain later
+  // Save to Supabase first — if this fails, we don't send the email
+  const { error: dbError } = await supabase
+    .from("signups")
+    .insert({ name: safeName, email });
+
+  if (dbError) {
+    // Unique constraint violation — this email already signed up
+    if (dbError.code === "23505") {
+      return NextResponse.json({ error: "You're already on the waitlist!" }, { status: 409 });
+    }
+    return NextResponse.json({ error: "Something went wrong. Please try again." }, { status: 500 });
+  }
+
+  // Send waitlist confirmation email
+  const { error: emailError } = await resend.emails.send({
+    from: "Pulse <onboarding@resend.dev>",
     to: email,
-    subject: "Thanks for signing up for Pulse! — here's your Pulse download link",
+    subject: "You're on the Pulse waitlist!",
     html: `
       <!DOCTYPE html>
       <html>
@@ -39,20 +58,14 @@ export async function POST(req: NextRequest) {
             </p>
 
             <h1 style="font-size:32px;font-weight:900;margin:0 0 16px;">
-              Welcome, ${safeName}.
+              You're on the list, ${safeName}.
             </h1>
 
             <p style="color:#888888;font-size:16px;line-height:1.6;margin-bottom:32px;">
-              You're getting early access to Pulse — the app that ingests your
+              Thanks for signing up for early access to Pulse — the app that ingests your
               Apple Health data to predict silent diseases before they appear.
+              We'll email you as soon as it's ready.
             </p>
-
-            <a
-              href="${downloadLink}"
-              style="display:inline-block;background:#e53e3e;color:#ffffff;font-weight:700;font-size:16px;padding:16px 32px;border-radius:100px;text-decoration:none;"
-            >
-              Download Pulse →
-            </a>
 
             <p style="color:#444444;font-size:12px;margin-top:40px;">
               If you didn't request this, you can safely ignore it.
@@ -63,8 +76,9 @@ export async function POST(req: NextRequest) {
     `,
   });
 
-  if (error) {
-    return NextResponse.json({ error: "Failed to send email." }, { status: 500 });
+  if (emailError) {
+    // Signup was saved — don't fail the request just because the email had an issue
+    console.error("Resend error:", emailError);
   }
 
   return NextResponse.json({ success: true });

@@ -71,11 +71,11 @@ export default function SignupPage() {
                     <polyline points="20 6 9 17 4 12" />
                   </svg>
                 </div>
-                <h1 className="mb-3 text-2xl font-black text-white">Check your inbox.</h1>
+                <h1 className="mb-3 text-2xl font-black text-white">You&apos;re on the list.</h1>
                 <p className="text-[#888888] leading-relaxed">
-                  We sent your private Pulse download link to{" "}
-                  <span className="font-semibold text-white">{email}</span>.
-                  Check your spam folder if it doesn&apos;t arrive within a minute.
+                  We&apos;ll email{" "}
+                  <span className="font-semibold text-white">{email}</span>{" "}
+                  as soon as Pulse is ready.
                 </p>
               </motion.div>
 
@@ -90,10 +90,10 @@ export default function SignupPage() {
                     Early Access
                   </p>
                   <h1 className="text-3xl font-black text-white">
-                    Get your download link.
+                    Join the waitlist.
                   </h1>
                   <p className="mt-2 text-sm text-[#888888]">
-                    Enter your details and we&apos;ll email you a private link to download Pulse.
+                    Enter your details and we&apos;ll email you when Pulse is ready.
                   </p>
                 </div>
 
@@ -149,12 +149,12 @@ export default function SignupPage() {
                         <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z"/>
                       </svg>
                     ) : (
-                      "Send My Download Link"
+                      "Join the Waitlist"
                     )}
                   </button>
 
                   <p className="text-center text-xs text-[#888888]">
-                    No spam. Just your link.
+                    No spam. We&apos;ll only email you when it&apos;s ready.
                   </p>
                 </form>
               </motion.div>
